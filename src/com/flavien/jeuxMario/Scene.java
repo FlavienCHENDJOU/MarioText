@@ -46,7 +46,8 @@ import com.flavien.personnages.Tortue;
 	public Champ champ3;
 	public Champ champ4;
 	public Champ champ5;
-	
+	public Champ champ6;
+	public Champ champ7;
 	
 	public Tortue tortue1;
 	public Tortue tortue2;
@@ -69,6 +70,9 @@ import com.flavien.personnages.Tortue;
 	public Block block10;
 	public Block block11;
 	public Block block12;
+	public Block block13;
+	public Block block14;
+	public Block block15;
 	
 	public Tuyau tuyau1;
 	public Tuyau tuyau2;
@@ -89,6 +93,9 @@ import com.flavien.personnages.Tortue;
 	public Piece piece8;
 	public Piece piece9;
 	public Piece piece10;
+	public Piece piece11;
+	public Piece piece12;
+	public Piece piece13;
 	
 	private ImageIcon iconchateaufin;
 	private Image imagechateaufin;
@@ -134,6 +141,8 @@ import com.flavien.personnages.Tortue;
 		this.champ3=new Champ(3400,217);
 		this.champ4=new Champ(4400,217);
 		this.champ5=new Champ(4800,217);
+		this.champ6=new Champ(5400,217);
+		this.champ7=new Champ(6800,217);
 		
 		this.tortue1= new Tortue(700, 270);
 		//this.tortue2= new Tortue(1400, 270);
@@ -156,9 +165,12 @@ import com.flavien.personnages.Tortue;
 		this.block10=new Block(4285,140);
 		this.block11=new Block(4600,170);
 		this.block12=new Block(4700,190);
+		this.block13=new Block(6500,140);
+		this.block14=new Block(6500,100);
+		this.block15=new Block(580,210);
 		
 		this.tuyau1=new Tuyau(760,212);
-		this.tuyau2=new Tuyau(30000,112);
+		//this.tuyau2=new Tuyau(580,212);
 		this.tuyau3=new Tuyau(1800,212);
 		this.tuyau4=new Tuyau(2400,212);
 		this.tuyau5=new Tuyau(3000,212);
@@ -176,6 +188,9 @@ import com.flavien.personnages.Tortue;
 		this.piece8=new Piece(4400, 60);	
 		this.piece9=new Piece(4500 ,70);	
 		this.piece10=new Piece(4710,145);
+		this.piece11=new Piece(5400, 30);	
+		this.piece12=new Piece(5500 ,80);	
+		this.piece13=new Piece(6500,145);
 		
 		iconchateaufin = new ImageIcon(getClass().getResource("/image/chateau2.png"));
 		this.imagechateaufin = this.iconchateaufin.getImage();
@@ -190,6 +205,8 @@ import com.flavien.personnages.Tortue;
 		this.tabchamp.add(this.champ3);
 		this.tabchamp.add(this.champ4);
 		this.tabchamp.add(this.champ5);
+		this.tabchamp.add(this.champ6);
+		this.tabchamp.add(this.champ7);
 
 		tabtortue= new ArrayList<Tortue>();
 		this.tabtortue.add(this.tortue1);
@@ -202,7 +219,7 @@ import com.flavien.personnages.Tortue;
 
 		tabobjets= new ArrayList<Objet>();
 		this.tabobjets.add(this.tuyau1);
-		this.tabobjets.add(this.tuyau2);
+		//this.tabobjets.add(this.tuyau2);
 		this.tabobjets.add(this.tuyau3);
 		this.tabobjets.add(this.tuyau4);
 		this.tabobjets.add(this.tuyau5);
@@ -222,8 +239,11 @@ import com.flavien.personnages.Tortue;
 		this.tabobjets.add(this.block10);
 		this.tabobjets.add(this.block11);
 		this.tabobjets.add(this.block12);
+		this.tabobjets.add(this.block13);
+        this.tabobjets.add(this.block14);
+        this.tabobjets.add(this.block15);
 
-		tabpieces= new ArrayList<Piece>();
+        tabpieces= new ArrayList<Piece>();
 		this.tabpieces.add(this.piece1);
 		this.tabpieces.add(this.piece2);
 		this.tabpieces.add(this.piece3);
@@ -234,6 +254,9 @@ import com.flavien.personnages.Tortue;
 		this.tabpieces.add(this.piece8);
 		this.tabpieces.add(this.piece9);
 		this.tabpieces.add(this.piece10);
+		this.tabpieces.add(this.piece11);
+		this.tabpieces.add(this.piece12);
+		this.tabpieces.add(this.piece13);
 		
 		this.setFocusable(true);
 		this.requestFocusInWindow();
@@ -279,7 +302,7 @@ import com.flavien.personnages.Tortue;
 	 public void deplacementfond() {
 		
 		
-		 if (this.xpos >=0 && this.xpos< 5160) {
+		 if (this.xpos >=0 && this.xpos< 7160) {
 			this.xpos = this.xpos + this.dx;
 			this.xfond1 = this.xfond1 - this.dx;
 			this.xfond2 = this.xfond2 - this.dx;
@@ -290,8 +313,8 @@ import com.flavien.personnages.Tortue;
             this.setXfond1(-50);
 			this.setXfond2(1000);
 	
-		 }else if (this.xpos == 5160)  {
-				this.xpos =5159;
+		 }else if (this.xpos == 7160)  {
+				this.xpos =7159;
 	            this.dx=0;
 	            this.setXfond1(-50);
 				this.setXfond2(1000);
@@ -306,7 +329,7 @@ import com.flavien.personnages.Tortue;
 	   // ***** methodes *****//
 	   private boolean partieGagner() {
 		  if(this.comptearebour.getCompteurtemps()>0 && this.mario.getVivant()==true && this.score.getNbrpiece()==10
-				  && this.xpos>5100) {
+				  && this.xpos>7100) {
 			  
 			  return true;
 		   }else {return false;}
@@ -398,7 +421,7 @@ import com.flavien.personnages.Tortue;
 			
 			//gestion du deplacement des objects
 			this.deplacementfond();
-			 if (this.xpos >=0 && this.xpos< 5160) {
+			 if (this.xpos >=0 && this.xpos< 7160) {
             for(int i=0; i < this.tabobjets.size(); i++) {this.tabobjets.get(i).deplacement();}
             for(int i=0; i < this.tabpieces.size(); i++) {this.tabpieces.get(i).deplacement();}
             for(int i=0; i < this.tabchamp.size(); i++) {this.tabchamp.get(i).deplacement();}
@@ -422,11 +445,12 @@ import com.flavien.personnages.Tortue;
 					g2.drawImage(this.tabpieces.get(i).affichagepiece(),this.tabpieces.get(i).getX(),this.tabpieces.get(i).getY() , null);
 			}
 			  
-			g2.drawImage(imagedrapeau, 5240 -this.xpos, 212, null);
-			g2.drawImage(imagechateaufin, 5600 -this.xpos, 25, null);
+			g2.drawImage(imagedrapeau, 7540 -this.xpos, 212, null);
+			g2.drawImage(imagechateaufin, 7700 -this.xpos, 25, null);
 			if(this.mario.getVivant()==true) {
 			if(this.mario.getSaut()==true) {g2.drawImage(this.mario.saute(),this.mario.getX(),this.mario.getY(), null);}
-			                          else { g2.drawImage(this.mario.marche("mario", 20) ,this.mario.getX(),xsol-this.mario.getHauteur(), null);}
+			                          else if(this.mario.getSebaisse() == true) { g2.drawImage(this.mario.seBaisser(), this.mario.getX(), this.mario.getY(), null);
+			          			    }else {  g2.drawImage(this.mario.marche("mario", 20) ,this.mario.getX(),xsol-this.mario.getHauteur(), null);}
 			
 			}else {
 				g2.drawImage(this.mario.meurt(),this.mario.getX(),this.mario.getY()+50, null);
@@ -448,10 +472,10 @@ import com.flavien.personnages.Tortue;
 			    }
 		
 			}
-			if(Main.scene.getXpos()<=0 ||Main.scene.getXpos() >5158) {this.mario.setMarche(false);}
+			if(Main.scene.getXpos()<=0 ||Main.scene.getXpos() >7158) {this.mario.setMarche(false);}
 			
 			g2.setFont(police);
-			g2.drawString(this.score.getNbrpiece()+" piece(s) trouvee(s) sur "+this.score.getPIECE_TOTAL(), 700, 15);
+			g2.drawString(this.score.getNbrpiece()+" piece(s) trouvee(s) sur "+this.score.getPIECE_TOTAL(), 800, 15);
 			
 			g2.drawString(this.comptearebour.getStr(), 50, 15);
 			
@@ -462,6 +486,8 @@ import com.flavien.personnages.Tortue;
 			 else {g2.drawString("vous avez perdu", 300, 150);}
 				
 			}
+			
+			
 	}
 
 }

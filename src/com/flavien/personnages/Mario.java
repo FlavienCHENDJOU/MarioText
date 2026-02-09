@@ -14,6 +14,7 @@ public class Mario extends Personnages{
 		private Image imgmario;
 		private ImageIcon iconmario;
 		private Boolean saut;
+		private Boolean sebaisse;
 		private int compteur;
 		private int compteurMort;
 		
@@ -23,6 +24,7 @@ public class Mario extends Personnages{
 
 			super (x , y , 49, 80);
 			this.saut=false;
+			this.sebaisse=false;
 			this.compteur=0;
 			this.iconmario = new ImageIcon(getClass().getResource("/image/mariodroitmarche.png"));
 		    this.imgmario = this.iconmario.getImage();
@@ -35,10 +37,13 @@ public class Mario extends Personnages{
 
 		public Boolean getSaut() {return saut;}
 		
+		public Boolean getSebaisse() {return sebaisse;}
+		
 		// *****  setteur *****//
 		public void setSaut(Boolean saut) {this.saut = saut;}
 	
-
+		public void setSebaisse(Boolean sebaisse) {this.sebaisse= sebaisse;}
+		
 		// ***** methodes *****//
 				public Image saute() {  //methode pour le saut
 					ImageIcon ico ;
@@ -65,14 +70,37 @@ public class Mario extends Personnages{
 						else { str="/image/mariogauchesaut.png";}
 						this.saut=false;
 						this.compteur=0;
-						
+										
 					}
 					
-					ico= new ImageIcon(getClass().getResource(str));
+				 ico= new ImageIcon(getClass().getResource(str));
 					img= ico.getImage();
 					return img;
+					
+				}	
+					
+				public Image seBaisser() {
+				    ImageIcon ico;
+				    Image img;
+				    String str;
+
+				    if (this.sebaisse == true) {
+				        // Si la touche BAS est enfoncée, on utilise l'image "écrasée"
+				        str = "/image/mariomeurt.png";
+				    } else {
+				        // Si on relâche la touche, il se relève et reprend son image normale selon sa direction
+				        if (this.getVersDroite() == true) {
+				            str = "/image/mariodroit.png";
+				        } else {
+				            str = "/image/mariogauche.png";
+				        }
+				    }
+
+				    // Chargement de l'image
+				    ico = new ImageIcon(getClass().getResource(str));
+				    img = ico.getImage();
+				    return img;
 				}
-			    
 				
 
 	    //methode pour gerer le contact

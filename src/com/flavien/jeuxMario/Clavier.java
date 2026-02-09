@@ -27,6 +27,11 @@ public class Clavier implements KeyListener {
 		    if(e.getKeyCode()==KeyEvent.VK_SPACE) {
 		    	Main.scene.mario.setSaut(true);
 		    	
+     	   }   
+		    if(e.getKeyCode() == KeyEvent.VK_DOWN) {
+		     
+		        Main.scene.mario.setSebaisse(true);
+		    
      	   }    
      }
 }		
