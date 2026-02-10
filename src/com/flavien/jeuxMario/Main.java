@@ -12,7 +12,7 @@ import javax.swing.JFrame;
 	   
 		//***** creation de la fenetre *****?//
 		JFrame fenetre= new JFrame("JEU STYLE MARIO");
-		fenetre.setSize(1000, 400);
+		fenetre.setSize(1000, 410);
 		fenetre.setResizable(false);
 		fenetre.setLocationRelativeTo(null);
 		fenetre.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
